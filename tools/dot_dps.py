@@ -1,5 +1,6 @@
 """Finite-window single-target PoE2 DPS scenarios. Python 3.10+, standard library."""
 import argparse
+from bisect import bisect_right
 import csv
 import math
 import random
@@ -43,6 +44,36 @@ class Inputs:
     toxicity: int = 1           # Pathfinder only
     dash_bonus: float = 1.0     # Up to +100% at zero quality on a fresh approach
 
+    chayula: int = 0            # 1 immediate Potency I, 2 delayed Resonance
+    pickup: float = 0.7         # Chance to collect each manifested remnant
+    tree_effect: float = .20    # Two +10% small passives as on the 0.5 tree
+    extra_remnant: float = .45  # Abundant I + the old 5/10/5% cluster
+    double_remnant: float = .15 # Empowering Remnants
+    gear_effect: float = 0.0
+    acid_interval: float = 0.0  # Optional conversion-only test on Pathfinder bow
+    acid_refresh_old: int = 0    # Sensitivity to refreshing previous converted poisons
+
+
+def purple_flames(c, seed):
+    """Application times from a cold start. Separate RNG keeps weapon rolls paired."""
+    rng = random.Random(seed)
+    activations = []
+    for i in range(1, 26):
+        generated = 1 + (rng.random() < c.extra_remnant)
+        for _ in range(generated):
+            if rng.random() < c.pickup:
+                activate = round(i * 1.21 + (5 if c.chayula == 2 else 0), 8)
+                activations.append(activate)
+                if rng.random() < c.double_remnant:
+                    activations.append(activate)
+    return activations
+
+
+def flame_bonus(c, activations, t):
+    stacks = min(10, bisect_right(activations, t) - bisect_right(activations, t - 8))
+    support = .40 if c.chayula == 2 else .25
+    return stacks * .07 * (1 + .50 + .15 + .50 + support + c.tree_effect + c.gear_effect)
+
 
 def schedule(build, mobile, c):
     """Impacts in (0,30]. Fresh actions must fit before the next forced downtime."""
@@ -51,6 +82,7 @@ def schedule(build, mobile, c):
     duration = 1 / rate
     events = defaultdict(list)
     gas = vine = hunt = cb = 0.0
+    next_acid = 3.0
     t = 0.0
     pod_volleys = []
     for start in (range(0, 30, 6) if mobile else [0]):
@@ -64,6 +96,8 @@ def schedule(build, mobile, c):
                     skill, gas = "gas", t + 4
                 elif t >= vine:
                     skill, vine = "vine", t + 12
+                elif c.acid_interval and t >= next_acid:
+                    skill, next_acid = "acid", t + c.acid_interval
                 else:
                     skill = "arrow" if build == "bow" else "plant"
                     if skill == "plant":
@@ -97,7 +131,7 @@ def trial(build, mobile, chance, c, events, seed):
     lost = corrupt = 0.
     dual = build == "daggers"
     bow = build in ("bow", "pods")
-    path = (bow or dual) and c.toxicity
+    path = (bow or dual) and c.toxicity and not c.chayula
     speed = 1 - 0.1 * c.idol if bow else 1.
     cap = (1 + (c.idol if bow else int(dual))) * (2 if path else 1)
     duration = 4 * (0.5 if path else 1) / speed
@@ -108,8 +142,14 @@ def trial(build, mobile, chance, c, events, seed):
                           ([v for k in range(0, 30, 6) for v in (k, k + 4)] if mobile else [])))
     moving = lambda t: mobile and t % 6 >= 4
 
+    activations = purple_flames(c, seed + 700001) if c.chayula else []
+    extra = 0.
+
+    def attack_damage(hit):
+        return hit * (c.hit_taken + extra * chaos_factor) / (1 + extra)
+
     def weapon_hit(coeff):
-        return c.weapon * coeff * rng.uniform(.8, 1.2) * (c.crit_multi if rng.random() < c.crit else 1)
+        return (1 + extra) * c.weapon * coeff * rng.uniform(.8, 1.2) * (c.crit_multi if rng.random() < c.crit else 1)
 
     def credit(t, index, amount):
         for w in WINDOWS:
@@ -166,18 +206,27 @@ def trial(build, mobile, chance, c, events, seed):
         poisons = [e for e in poisons if e[0] > t + 1e-8]
         bleeds = [e for e in bleeds if e[0] > t + 1e-8]
         necros = [e for e in necros if e[1] > t]
+        extra = flame_bonus(c, activations, t) if c.chayula else 0.
         for skill, fresh in events.get(t, []):
             if skill == "exsanguinate":
                 corrupt = min(c.target_life / 2, corrupt + c.cb_amount)
+            elif skill == "acid":
+                # Only currently damaging regular poisons. Cloud and flask hit need new data.
+                expiry = t + duration
+                if c.acid_refresh_old:
+                    necros = [(start, expiry, v) for start, _, v in necros]
+                active = sorted((v for _, v in poisons), reverse=True)[:cap]
+                necros.extend((t, expiry, v) for v in active)
+                poisons.clear()
             elif skill in ("gas", "vine", "arrow"):
                 coeff = {"gas": .94, "vine": 2.18, "arrow": 2.74}[skill]
                 hit = weapon_hit(coeff)
-                entry(t, 0, hit * c.hit_taken)
+                entry(t, 0, attack_damage(hit))
                 if rng.random() < chance:
                     add_poison(t, hit, primary=(skill == "arrow"))
                 if skill == "gas":
                     gas_end = t + 4
-                    gas_power = .2 * c.weapon * 7.79 * speed * c.poison_magnitude
+                    gas_power = .2 * (1 + extra) * c.weapon * 7.79 * speed * c.poison_magnitude
                 elif skill == "vine":
                     vine_end = t + 12
                 else:
@@ -189,7 +238,7 @@ def trial(build, mobile, chance, c, events, seed):
                     continue
                 for _ in range(c.pod_hits):
                     hit = weapon_hit(.93 * c.pod_power)
-                    entry(t, 0, hit * c.hit_taken)
+                    entry(t, 0, attack_damage(hit))
                     add_poison(t, hit)
             elif skill in ("daggers", "assassin"):
                 # Single dagger on Assassin, two equal weapons on Pathfinder.
@@ -199,7 +248,7 @@ def trial(build, mobile, chance, c, events, seed):
                     pairs.append((weapon_hit(.59 * c.viper_scale), 3))
                 for hit, mult in pairs:
                     hit *= 1.15 if not dual else 1  # Assassin also allocates Reaper's Touch vs unique
-                    entry(t, 0, hit * c.hit_taken)
+                    entry(t, 0, attack_damage(hit))
                     if dual:
                         add_poison(t, hit, mult)
                     elif not poisons:
@@ -241,7 +290,7 @@ def simulate(build, mobile, chance, c, trials, seed):
     for w in WINDOWS:
         parts = [statistics.fmean(a) for a in zip(*(s[w] for s in samples))]
         ordered = sorted(sum(s[w]) for s in samples)
-        yield [build, int(mobile), chance, w, *parts, sum(parts),
+        yield [("chayula-" + build) if c.chayula else build, int(mobile), chance, w, *parts, sum(parts),
                ordered[int(.1 * (trials - 1))], ordered[int(.9 * (trials - 1))]]
 
 
@@ -259,6 +308,9 @@ def main():
         c = replace(c, **{name: type(getattr(c, name))(raw)})
     if (args.trials < 1 or any(not 0 <= x <= 1 for x in args.chance) or
         not all(math.isfinite(v) and (v >= 0 or k == "chaos_res") for k, v in vars(c).items()) or c.chaos_res > 100 or
+        (c.acid_interval and (args.builds != ["bow"] or c.chayula or c.swift)) or
+        c.acid_refresh_old not in (0, 1) or c.chayula not in (0, 1, 2) or max(c.pickup, c.double_remnant, c.extra_remnant) > 1 or
+        (c.chayula and any(b not in ("bow", "pods", "daggers") for b in args.builds)) or
         min(c.bow_rate, c.knife_rate, c.rake_rate, c.reap_rate, c.pod_delay, c.cb_interval, c.hunt_interval) <= 0 or
         max(c.bow_rate, c.knife_rate, c.rake_rate, c.reap_rate) > 100 or
         not 0 <= c.pod_hits <= 4 or max(c.crit, c.spell_crit, c.aggravate, c.idol, c.toxicity, c.swift) > 1):
