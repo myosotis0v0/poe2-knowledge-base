@@ -1,5 +1,6 @@
 # PoE2 知识库
 
+- [神庙女王矛与流血](docs/1.0-atziris-contempt.md) · 血岩长枪叠层、碎裂恶意引爆和仪式师所需的施加来源。
 - [仪式师已恶化流血 vs. 毒弓](docs/1.0-ritualist-vs-poison-bow.md) · 对照单层秒伤、实战窗口均值和追平黑僧所需的施加率。
 
 - [1.0 流血恶化来源](docs/1.0-bleed-aggravation.md) · 按施加、命中、控制和野猪灵核对装备、辅助与待确认的天赋。
