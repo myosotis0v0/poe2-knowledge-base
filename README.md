@@ -23,6 +23,8 @@
 
 ## 专题文档
 
+- [初入异界的炸坟过渡](docs/1.0-expedition-starters.md) · 30 崇高口径下的追猎毒弓、灵吸巫妖、榴弹古灵和植物先知。
+
 - [追猎孢子＋瓦斯的满毒攻速](docs/1.0-toxic-growth-stack-speed.md) · 6／8／10 层上限、实际重叠枚数与补瓦斯节奏。
 
 - [烈焰爆破＋黏油弹烧地板](docs/1.0-flameblast-oil-grenade.md) · 十层点燃的品质乘区、续油清图和 30 崇高预算取舍。
