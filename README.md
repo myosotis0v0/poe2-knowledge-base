@@ -23,6 +23,8 @@
 
 ## 专题文档
 
+- [1.0 锐眼冰弩剧情开荒](docs/1.0-deadeye-ice-crossbow-campaign.md) · 从河岸到第六幕的固定宝石、逐段天赋、换弩门槛与首领伤害。
+
 - [初入异界的炸坟过渡](docs/1.0-expedition-starters.md) · 30 崇高口径下的追猎毒弓、灵吸巫妖、榴弹古灵和植物先知。
 
 - [追猎孢子＋瓦斯的满毒攻速](docs/1.0-toxic-growth-stack-speed.md) · 6／8／10 层上限、实际重叠枚数与补瓦斯节奏。
