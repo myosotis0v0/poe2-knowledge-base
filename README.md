@@ -23,6 +23,8 @@
 
 ## 专题文档
 
+- [1.0 二次试炼转追猎毒弓](docs/1.0-pathfinder-poison-bow-campaign.md) · 接冰弩少量洗点版，含 45–50 点洗法、逐幕宝石与天赋图、物理＋混沌选弓速查。
+
 - [1.0 锐眼冰弩剧情开荒](docs/1.0-deadeye-ice-crossbow-campaign.md) · 从河岸到第六幕的固定宝石、逐段天赋、换弩门槛与首领伤害。
 
 - [初入异界的炸坟过渡](docs/1.0-expedition-starters.md) · 30 崇高口径下的追猎毒弓、灵吸巫妖、榴弹古灵和植物先知。
