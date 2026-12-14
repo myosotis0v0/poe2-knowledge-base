@@ -1,13 +1,26 @@
 <!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>追猎燃烧弩 · 怒火天赋对照</title>
 <style>
 *{box-sizing:border-box}body{background:#0c151b;color:#ecf0ee;margin:auto;padding:26px 20px 50px;max-width:1120px;font:15px/1.6 system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:clamp(22px,4vw,31px);margin:2px 0 16px}small,.muted,footer{color:#a9bec8;font-size:13px}b,small,a{color:#85dfbe}button,section,select{color:inherit;background:#14232d;border:1px solid #2e4350;border-radius:12px;font:inherit}button,select{padding:9px 13px;cursor:pointer}button.active{background:#a7eed2;color:#0e2626;font-weight:700}nav,.grid,.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}section{padding:18px;margin-top:16px}.grid{grid-template-columns:1fr 1fr}.grid section{margin-top:12px}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0}input{accent-color:#77dfb3}input[type=range]{width:100%}label{display:block;margin:6px 0}strong{font-size:31px;color:#ffc37e;display:block}.opts{grid-template-columns:1.3fr 1fr .9fr;align-items:center;gap:22px}.range{display:flex;align-items:center;gap:10px}.range span{white-space:nowrap;font-weight:600}output{color:#aac2cf}svg{display:block;width:100%;max-height:218px}svg text{font-size:14px;fill:#e5f2f3}svg path{fill:none;stroke:#70cfad;stroke-width:3}svg circle{fill:#0e332f;stroke:#8de7c3;stroke-width:2.5}svg .old{fill:#ffca89;stroke:#ffca89}.off{opacity:.4}.remove{color:#ffa58b}footer{margin:16px 0}summary{cursor:pointer}details{margin-top:10px}a{margin-right:10px} @media(max-width:715px){.grid,.opts{grid-template-columns:1fr;gap:8px}button{font-size:13px;padding:8px 3px}body{padding:14px 12px}nav{gap:6px}section{padding:13px}.grid section{margin-top:5px}header{display:block}}
-</style>
+nav{grid-template-columns:repeat(4,1fr)}.metrics{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.metrics select{padding:5px 9px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:7px 4px;border-bottom:1px solid #304550}th{color:#8bcdbb;font-weight:500}td:first-child,th:first-child{text-align:left}.impact{color:#ffbf80;font-size:19px;font-weight:650}.neut{color:#a8ead2;font-weight:650}@media(max-width:760px){nav{grid-template-columns:1fr 1fr}.metrics{gap:2px 12px}table{font-size:13px}}</style>
 <header><div><small>POE 2　/　1.0　　PATHFINDER</small><h1>追猎燃烧弩 · 怒火天赋对照</h1></div><p class="muted">2026.12.14　·　90 级双弩快照</p></header>
-<nav><button>90 级 · 3 点起步</button><button>90 级 · 6 点上限</button><button>93 级 · 9 点合并</button></nav>
+<nav><button>90 级 · 3 点起步</button><button>90 级 · 6 点上限</button><button>93 级 · 9 点合并</button><button>96 级 · 保留防御点</button></nav>
 <section><div class="opts"><div><div class="range"><span id="num"></span><input aria-label="点火前怒火" type="range" id="rage" min="0" max="30" value="30"></div>
 <label>旅人防御改伤害　<select id="shift"><option value="0">保留原分配</option><option value="4">4 点（+20%）</option><option value="8">8 点（+40%）</option><option value="12">12 点（+60%）</option></select></label>
 </div><div><label><input type="checkbox" id="blood"> 万事通改狂怒之血</label><label><input type="checkbox" checked id="gem"> 新珠宝合计 +20% 幅度</label><label><input type="checkbox" checked id="bers"> 狂战 19 级、20 品</label></div><div><span class="muted">首发点燃秒伤变化 · 站定</span><strong id="result"></strong><output id="detail"></output></div></div>
 <p id="more" class="muted"></p></section>
+<section><h2>防御代价　/　同一发来袭伤害</h2>
+<div class="metrics">
+<label>原风魔层数 <select id="stage"><option value="3">3 层 · 进场</option><option value="2">2 层</option><option value="1">1 层</option><option value="0">0 层 · 刚挨打</option></select></label>
+<label>武器 <select id="weapon"><option value="2">点火弩</option><option value="1">投弹弩</option></select></label>
+<label>单发原伤 <select id="raw"><option>500</option><option selected>1000</option><option>3000</option><option>5000</option></select></label>
+<label><input type="checkbox" id="roll">近期翻滚</label>
+<label><input type="checkbox" checked id="canEv">可闪避</label>
+</div>
+<p id="impact"></p><table><thead><tr><th>防御项目</th><th>原配置</th><th>改后</th><th>变化</th></tr></thead><tbody id="dt"></tbody></table>
+<p class="muted" id="windloss"></p><details><summary>模型口径与资料</summary>
+<p>以角色 90 级同装对照，后续升级仅计新增天赋。Ninja 快照命中值 2114，偏斜减伤 40%。按 PoB 连续近似，不做逐步取整。基础甲 1883、闪 1748、盾 744。头盔将基础闪避的 26% 额外计入护甲，反向致盲给 20% 更多闪避。补回旅人共用 115%、投弹另 5%。风魔每层 10% 更多闪避。适用元素的防御值为 59% 护甲加 60% 闪避，退 3191 后护甲占比降至 54%，偏斜来源从闪避的 33% 降至 28%。</p>
+<p>平均承伤为未闪避概率 × 偏斜期望倍率 × 护甲减伤后的剩余比例。比较同一抗性下的纯物理或单元素击中，忽略固定减伤、穿透、地图词缀、击退和偷取。命中后的掉血单列，不计偏斜。未掉怒时生命流失另计。游戏内面板优先。</p>
+<a href="https://poe2db.tw/us/Wind_Dancer">风魔舞者</a><a href="https://poe2db.tw/us/Sustainable_Practices">永续实践</a><a href="https://poe2db.tw/us/Deflect">偏斜</a><a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/868135ae474ee4014a32e3bd6a4a1d7a6e1ad4e9/src/Modules/CalcDefence.lua#L41-L69">PoB 公式</a></details></section>
 <section><h2 class="remove">先退点　/　两组共用</h2><div id="refund"></div><div class="muted" id="cost"></div></section>
 <div class="grid">
 <section id="tree1"><h2>点燃支线　·　3 点</h2><p class="muted">从炽焰武臂（Blazing Arms）向左，第二颗与珠宝孔并列。</p>
@@ -20,21 +33,38 @@
 <text x="245" y="23">31903 起点</text><text x="297" y="90">37258</text><text x="206" y="153">28304</text><text x="105" y="106">52556</text><text x="95" y="48">16347</text><text x="13" y="61">52373</text><text x="16" y="175">37276　+8</text></svg>
 <p><b>战斗狂热（Battle Trance）</b>与沿途三颗 +2 怒上限共给 14 点，满怒从 30 到 44。上限本身不产怒。</p></section></div>
 <section><h2>先叠怒，再喷火，最后铺油</h2>
-<p>风魔舞者（Wind Dancer）换狂战（Berserk）。保留凋零姿态（Withering Presence）和碎屑回收（Scrap Collector）。满层风魔的 30% 更多闪避和击退会失去。</p>
+<p>风魔舞者（Wind Dancer）换狂战（Berserk）。保留凋零姿态（Withering Presence）和碎屑回收（Scrap Collector）。若取消上面的狂战选项，则保留风魔舞者，怒火仍可正常获取。</p>
 <p>炼狱战吼（Infernal Cry）连愤怒战吼（Raging Cry），范围内单独一只独特首领按 20 强度给 16 怒，40 强度给 32 怒。狂怒之血（Blood of Rage）每喝一次血瓶加 8 怒。默认 4 秒没得怒也没受伤后，每秒掉 5 怒。满怒收益只适用于该次点火前已有足够怒火的情况。</p>
 <details><summary>计算假设与资料</summary><p>相对原角色同状态，419% 旧增伤减 55% 旅人调整加 58% 万事通（Jack of all Trades），合计 422%。旧移动点火另有 35% 增伤。有效怒火按 PoB 向下取整，狱炎按有效怒火计入增伤。原幅度 114%，同热度、命中碎片、非暴击、无翻倍，不模拟油面。两组各 24 点保持不变。以 1850 生命算狂战损耗。图按节点连线简化，金点为已有节点，灰色区域为本档未分配。</p>
 <a href="https://poe2db.tw/tw/Berserk">狂战</a><a href="https://poe2db.tw/us/Rage">怒火</a><a href="https://poe2db.tw/tw/Raging_Cry">愤怒战吼</a><a href="https://poe2db.tw/tw/Blood_of_Rage">狂怒之血</a><a href="https://github.com/grindinggear/poe2-skilltree-export/blob/73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18/data.json">1.0 天赋树</a></details></section>
 <script>
 const el=x=>document.getElementById(x),buttons=[...document.querySelectorAll('button')];let plan=0
 function pct(n){return(n>=0?'+':'')+n.toFixed(1)+'%'}
+function defense(bers,cut){
+const raw=+el('raw').value,st=+el('stage').value
+function calc(after){
+ const deep=cut&&after,t=(23+(el('weapon').value==='1'?1:0)-(after?+el('shift').value:0))*.05,stage=after&&bers?0:st
+ const a=(1883+1748*.26)*(2.88+t),e=1748*(3.63+t-(deep ? .35 : 0)+(!deep&&el('roll').checked ? .4 : 0))*1.2*(1+.1*stage),s=744*(1.48+t)
+ const evade=.95*e/(e+4*2114),p=1.5*(1-2114/(2114+.12*e*(deep ? .28 : .33))),ea=a*(deep ? .54 : .59)+.6*e
+ const phys=raw*10/(a+raw*10),elem=raw*10/(ea+raw*10),hit=(el('canEv').checked?1-evade:1)*(1-.4*p)
+ return [a,e,s,evade,p,ea,1-elem,hit*phys,hit*elem,elem]}
+const x=calc(false),y=calc(true)
+el('dt').innerHTML=['护甲','闪避值','能盾','闪避率','偏斜率','元素有效防御值','元素护甲减伤'].map((k,i)=>{
+ const rate=[3,4,6].includes(i),fmt=n=>rate?(100*n).toFixed(1)+'%':Math.round(n)
+ return '<tr><td>'+k+'</td><td>'+fmt(x[i])+'</td><td>'+fmt(y[i])+'</td><td>'+(rate?((y[i]-x[i])*100).toFixed(1)+' 点':pct((y[i]/x[i]-1)*100))+'</td></tr>'
+}).join('')
+el('impact').innerHTML=['物理平均承伤','元素平均承伤','元素命中且未偏斜'].map((k,j)=>k+' <span class="'+(y[j+7]>x[j+7]?'impact':'neut')+'">'+pct(100*(y[j+7]/x[j+7]-1))+'</span>').join('　')
+el('windloss').textContent=(bers?'换狂战会失去风魔受击后的击退和物理生命偷取。切到 0 层可看连续受击时的属性差。':'保留风魔舞者，比较相同层数。')+'表中概率变化单位为百分点。'
+}
 function render(change=false){
- const A=plan!==1,B=plan!==0,R=el('rage');R.max=B?44:30;if(change)R.value=R.max
+ const A=plan!==1,B=plan!==0,cut=plan===1||plan===2,R=el('rage');R.max=B?44:30;if(change)R.value=R.max
  buttons.forEach((b,i)=>b.classList.toggle('active',i===plan));el('tree1').classList.toggle('off',!A);el('tree2').classList.toggle('off',!B);el('gem').disabled=!A
  const r=+R.value,bers=el('bers').checked,eff=Math.floor(r*(bers?168:100)/100),factor=(522+Number(el('shift').value)*5-(el('blood').checked?58:0)+(B?10:0)+(A?eff:0))*(100+eff)/100*(A&&el('gem').checked?234/214:1)
  el('num').textContent=r+' / '+R.max+' 怒';el('result').textContent=pct(100*(factor/522-1));el('detail').textContent='移动点火 '+pct(100*(factor/557-1))
  el('more').textContent='怒火提供 '+eff+'% 更多攻击伤害　·　未掉怒时每秒损失 '+(bers?r*1.85:0).toFixed(1)+' 生命　·　'+(el('blood').checked?'单 Boss 战吼后还需 '+Math.ceil(Math.max(0,r-16)/8)+' 瓶次才能达到设定怒火。':'单 Boss 战吼起手仅 16 怒，清群可堆更高。')
- el('refund').textContent='战舞（Battle Dance）3608 → 58827 → 27240'+(B?'，灵猫狡捷（Catlike Agility）20831 → 29843，再退伊泽洛之骑士（Knight of Izaro）外侧 3191。':'。')
- el('cost').textContent='失去移动时 35% 攻击增伤。'+(B?'另失去 35% 闪避增幅、近期翻滚额外 40% 闪避增幅、5% 护甲适用元素伤、闪避的 5% 转为偏斜值，移动施技惩罚减免合计少 6%。':'移动施技惩罚减免净少 1%。')+(plan===2?' 另用升级获得的 3 点。':'')
+ defense(bers,cut)
+ el('refund').textContent='战舞（Battle Dance）3608 → 58827 → 27240'+(cut?'，灵猫狡捷（Catlike Agility）20831 → 29843，再退伊泽洛之骑士（Knight of Izaro）外侧 3191。':'。')
+ el('cost').textContent='失去移动时 35% 攻击增伤。'+(cut?'另失去 35% 闪避增幅、近期翻滚额外 40% 闪避增幅、5% 护甲适用元素伤、相当于闪避值 5% 的偏斜值，移动施技惩罚减免合计少 6%。':'移动施技惩罚减免净少 1%。')+(plan===2?' 另用升级获得的 3 点。':plan===3?' 另用升级获得的 6 点，保留全部原防御天赋。':'')
 }
 buttons.forEach((b,i)=>b.onclick=()=>{plan=i;render(true)});document.querySelectorAll('input,select').forEach(t=>t.oninput=()=>render());render()
 </script></html>
