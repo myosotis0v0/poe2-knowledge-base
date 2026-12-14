@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蓝宝石制作 · 1.0 追猎燃烧弩</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1621;color:#f1f4f6;font:16px/1.6 system-ui,sans-serif;max-width:1040px;margin:auto;padding:24px 15px}h1{font-size:clamp(26px,5vw,37px);line-height:1.2;margin:9px 0 18px}h2{font-size:21px;margin:4px 0 12px}small,section p,footer{color:#b8cbd5;font-size:14px}section{background:#132632;padding:18px;border:1px solid #294151;border-radius:14px;margin:16px 0}b,a,summary{color:#7fe2c6}small.tag{color:#f7cd80;letter-spacing:1px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px}input,select,button{font:inherit;border:1px solid #406272;background:#0b1b26;color:#fefefe;border-radius:7px;padding:7px;width:100%}input{font-variant-numeric:tabular-nums}label{font-size:14px;color:#bed0d9}label input{margin-top:5px}button,summary{cursor:pointer}button{width:auto;padding:6px 11px;color:#f7cd80}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 5px;border-bottom:1px solid #294151}th{color:#a2bbca;font-weight:500}th:first-child,td:first-child{text-align:left}td input{width:72px}td small{display:block}tr.best{background:#193e40;color:#a5f6d8}tr.hot{color:#f7cd80}.scroll{overflow:auto}p{margin:9px 0}#costs{min-width:545px}#msg{color:#f7cd80}footer a{display:inline-block;margin-right:12px}summary{font-weight:bold}#pool td{font-size:14px}#pool td:first-child{overflow-wrap:anywhere}#pool small{font-size:12px}select{max-width:100%}
+</style>
+<header><small class="tag">POE 2　/　1.0　 ·　普通蓝宝石 SAPPHIRE</small><h1>双幅度珠宝，自己做划算吗？</h1>
+<p>目标为点燃幅度、异常幅度、伤害型异常加速、前缀效果。按四条齐全就收工计算，不要求满值。</p></header>
+<section><h2>先确定缺哪一词</h2>
+<select id="want"><option value="Burning">补点燃幅度 · 异常幅度＋加速＋前缀效果</option><option value="Acrimonious">补异常幅度 · 点燃幅度＋加速＋前缀效果</option><option value="of Decrepifying">补加速 · 双幅度＋前缀效果</option></select>
+<p id="prob"></p><p id="method"></p>
+<div class="grid">
+<label>三词底价（e）<input id="base" type="number" min="0" value="20"></label>
+<label>四词一废底价（e）<input id="full" type="number" min="0" value="20"></label>
+<label>天然双幅度加速＋废后（e）<input id="liquid" type="number" min="0" value="50"></label>
+<label>同档成品价格（e）<input id="direct" type="number" min="0" placeholder="选填"></label>
+<label>原生血石（e）<input id="stone" type="number" min="0" step=".1" value="14.6"></label>
+<label>增幅液态蔑视（e）<input id="fer" type="number" min="0" step=".1" value="100"></label>
+</div><p>底价是演示假设，按市场改填。三词底有一个空位，四词一废底已有目标工艺、两条目标天然词和一条可替换的普通废词。两者均要求稀有、未腐化、无分裂。液态路线单独从无工艺、无分裂的天然四词起步。</p></section>
+<section><h2>按同类底材反复制作</h2>
+<div class="scroll"><table id="costs"><thead><tr><th>路线</th><th>单底成功</th><th>平均耗底</th><th>每件材料</th><th>含底总成本</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="msg"></p><p id="break"></p>
+<p>每次崇高按 1e。按失败品无残值、不含手续费与时间的长期均值计算。液态按四条等概率移除，仅移除废后缀成功。只要剩一条不满意的词，整颗都按失败处理。若能转卖，实际净支出会低些。</p>
+<details><summary>高数值门槛与工艺风险</summary><p id="quality"></p><p>只对缺失的天然词作等整数概率示例。低值若还想重做，不保证血石可以重新生成相同词。满四词时按同侧补词，血石按普通池重抽且允许旧词回池计算。无法确认实际分布与旧词排除规则。血石点掉废词后在铸匠台揭晓，新词锁死。</p></details></section>
+<section><h2>每条词缀的相对权重</h2><p>普通前缀 26 条，后缀 34 条。黄色为目标，已占用词和另一侧不参加本次抽取。前缀效果属于液态工艺，不在下表。可改动权重验证敏感性。</p>
+<button id="reset">还原等权</button>
+<details open><summary id="poolTitle">本次候选</summary>
+<table id="pool"><thead><tr><th>台服交易词条 / 英文词名</th><th>权重</th><th>条件概率</th></tr></thead><tbody id="mods"></tbody></table></details>
+<details><summary>本次排除的词缀</summary><div id="other"></div></details></section>
+<footer>2026-12-14 国际服。Craft of Exile 的 Sapphire（id_base 28）普通词权重均为 100，PoE2DB 均列 1。两者是公开估计，GGG 未提供实测概率。双抽成功率按 p + (1−p)p，平均耗底为成功率倒数。<p>
+<a href="https://www.craftofexile.com/weightings?game=poe2">估权方法</a><a href="https://poe2db.tw/tw/Sapphire">蓝宝石词池</a><a href="https://poe2db.tw/us/Forgemarks">熔炉印记</a><a href="https://poe2db.tw/tw/Potent_Liquid_Ferocity">液态工艺</a><a href="https://poe.ninja/poe2/api/economy/exchange/current/overview?league=Conquerors%20of%20Wraeclast&amp;type=Forgemarks">血石行情</a><a href="https://poe.ninja/poe2/api/economy/exchange/current/overview?league=Conquerors%20of%20Wraeclast&amp;type=Delirium">液态行情</a></p></footer>
+<script>
+const all=[[1, "Acrimonious", "增加(8—12)%你所施加之異常狀態的幅度", "AilmentEffect"], [1, "Burning", "增加(8—12)%點燃幅度", "IgniteEffect"], [1, "Authoritative", "增加(8—12)%召喚物造成的傷害", "MinionDamage"], [1, "Bestial", "變形期間增加(5—15)%傷害", "DamageForm"], [1, "Blasting", "增加(4—6)%範圍效果", "AreaOfEffect"], [1, "Chaotic", "增加(8—12)%混沌傷害", "IncreasedChaosDamage"], [1, "Chilling", "增加(8—12)%冰冷傷害", "ColdDamagePercentage"], [1, "Clustered", "增加(10—15)%碎片技能的傷害", "HazardRearmChance"], [1, "Expanding", "增加(8—12)%詛咒範圍效果", "CurseAreaOfEffect"], [1, "Focusing", "增加(32—48)%來自已裝備法器的能量護盾", "FocusEnergyShield"], [1, "Hexing", "增加(2—4)%詛咒幅度", "CurseEffectiveness"], [1, "Iconic", "增加(16—24)%存在範圍的範圍效果", "PresenceRadius"], [1, "Jolting", "增加(10—15)%你所施加之感電的幅度", "ShockEffect"], [1, "Lethal", "增加(9—12)%匕首傷害", "SpecificWeaponDamage"], [1, "Mystic", "增加(8—12)%法術傷害", "WeaponCasterDamagePrefix"], [1, "Necromantic", "若你近期消耗過屍體，增加(12—18)%傷害", "AllDamage"], [1, "Numbing", "傷害穿透(6—9)%冰冷抗性", "ColdResistancePenetration"], [1, "Overgrown", "植物技能增加(5—15)%傷害", "DamageForm"], [1, "Prismatic", "增加(8—12)%元素傷害", "ElementalDamagePercent"], [1, "Rancorous", "增加(12—18)%你以暴擊施加之傷害型異常狀態的幅度", "CriticalAilmentEffect"], [1, "Sacrificial", "奉獻增加(16—24)%最大生命", "OfferingLife"], [1, "Serene", "能量護盾開始充能速度加快(10—15)%", "EnergyShieldDelay"], [1, "Shimmering", "增加(12—18)%最大能量護盾", "EnergyShieldPercent"], [1, "Trapping", "增加(9—12)%陷阱傷害", "TrapDamage"], [1, "Triggered", "觸發法術增加(12—16)%造成的法術傷害", "DamageWithTriggeredSpells"], [1, "Withering", "增加(6—9)%凋零幅度", "WitheredEffect"], [2, "of Decrepifying", "傷害型異常狀態造成傷害加速(4—6)%", "FasterAilmentDamage"], [2, "Deepening", "增加(10—15)%幽影最大生命", "ShadeLife"], [2, "of Acclimatisation", "召喚物+(6—9)%全部元素抗性", "MinionElementalResistances"], [2, "of Ailing", "增加(8—12)%造成異常狀態的機率", "AilmentChance"], [2, "of Barriers", "增加等同於你(8—12)%最大能量護盾的暈眩門檻", "StunThresholdfromEnergyShield"], [2, "of Chanting", "詛咒啟動速度加快8%", "CurseDelay"], [2, "of Continuation", "增加(16—24)%詛咒持續時間", "BaseCurseDuration"], [2, "of Diminishing", "你身上的減益效果加快(6—9)%失效", "DebuffTime"], [2, "of Enchanting", "增加(2—4)%施法速度", "IncreasedCastSpeed"], [2, "of Energy", "增加(8—12)%魔力回復率", "ManaRegeneration"], [2, "of Freezing", "增加(12—18)%冰凍累積", "FreezeDamageIncrease"], [2, "of Frost", "增加(16—24)%敵人身上的冰緩持續時間", "IncreasedChillDuration"], [2, "of Generation", "增加(4—8)%主要技能獲得能量", "Energy"], [2, "of Glaciers", "增加(12—18)%細杖的冰凍累積", "QuarterstaffFreezeBuildup"], [2, "of Gripping", "召喚物增加(16—24)%暴擊傷害加成", "MinionCriticalStrikeMultiplier"], [2, "of Ignition", "增加(12—18)%易燃幅度", "IgniteChanceIncrease"], [2, "of Infusion", "承受的(2—3)%傷害補償為生命", "DamageTakenGainedAsLife"], [2, "of Inuring", "增加等同於你(8—12)%最大能量護盾的異常狀態門檻", "AilmentThresholdfromEnergyShield"], [2, "of Lengthening", "增加(6—9)%技能效果持續時間", "SkillEffectDuration"], [2, "of Mind", "生命值所受的6%傷害由魔力扣除", "DamageRemovedFromManaBeforeLife"], [2, "of Night", "增加(10—15)%幽影持續時間", "ShadeDuration"], [2, "of Offering", "奉獻技能增加(16—24)%持續時間", "OfferingDuration"], [2, "of Orchestration", "召喚物增加(2—4)%攻擊和施法速度", "MinionAttackSpeedAndCastSpeed"], [2, "of Osmosis", "擊殺時恢復(1—2)%魔力", "ManaGainedOnKillPercentage"], [2, "of Paralyzing", "增加(16—24)%感電持續時間", "ShockDuration"], [2, "of Potency", "增加(12—18)%暴擊傷害加成", "CriticalStrikeMultiplier"], [2, "of Rearming", "危險有(4—6)%滿溢機率再次武裝", "HazardRearmChance"], [2, "of Righteousness", "召喚物+(8—12)%混沌抗性", "MinionChaosResistance"], [2, "of Scavenging", "增加(6—10)%投擲陷阱的 冷卻時間恢復率", "TrapCooldownRecovery"], [2, "of Shocking", "增加(12—18)%感電機率", "ShockChanceIncrease"], [2, "of Snowbreathing", "增加(20—30)%冰凍門檻", "FreezeThreshold"], [2, "of Success", "擊殺時恢復(1—2)%生命", "MaximumLifeOnKillPercent"], [2, "of Suffusion", "增加(6—9)%敵人身上的傷害型異常狀態持續時間", "DamagingAilmentDuration"], [2, "of the Kraken", "+1%最大冰冷抗性", "MaximumColdResist"]], weight=all.map(()=>100), $=id=>document.getElementById(id), val=id=>Math.max(0,+$(id).value||0), pct=x=>(100*x).toFixed(2)+'%', price=x=>isFinite(x)?x.toFixed(1)+'e':'∞';
+let ids,idx,pre;
+function load(){
+ idx=all.findIndex(r=>r[1]===$('want').value);pre=all[idx][0]===1;
+ ids=all.map((_,i)=>i).filter(i=>all[i][0]===all[idx][0]&&!(pre&&i!==idx&&['Burning','Acrimonious'].includes(all[i][1])));
+ $('mods').innerHTML=ids.map(i=>'<tr class="'+(idx===i?'hot':'')+'"><td>'+all[i][2]+'<small>'+all[i][1]+'</small></td><td><input type="number" min="0" aria-label="'+all[i][1]+'" data-i="'+i+'" value="'+weight[i]+'"></td><td id="pc'+i+'"></td></tr>').join('');
+ $('other').innerHTML=all.map((r,i)=>ids.includes(i)?'':'<p>'+(r[0]==1?'前':'后')+' · '+r[2]+'（'+r[1]+'） · '+weight[i]+'</p>').join('');calc()
+}
+function calc(){
+ const total=ids.reduce((s,i)=>s+weight[i],0),p=weight[idx]/(total||1),P=p*(2-p),b=val('base'),f=val('full'),s=val('stone'),d=val('direct');
+ ids.forEach(i=>$('pc'+i).textContent=pct(weight[i]/(total||1)));
+ $('poolTitle').textContent='当前可出 '+ids.length+' 条，合计权重 '+total;
+ $('prob').innerHTML='目标权重 <b>'+weight[idx]+' / '+total+'</b>，单抽 <b>'+pct(p)+'</b>，崇高没中再用血石合计 <b>'+pct(P)+'</b>。';
+ $('method').textContent=pre?'后缀已满。崇高补第二前缀，未中就只标记新出的废前缀。':'前缀已满。崇高补第二后缀，未中就只标记新出的废后缀，保留前缀效果。';
+ let routes=[['三词 · 只点崇高',p,b,1],['三词 · 崇高后血石',P,b,1+(1-p)*s],['四词一废 · 血石',p,f,s],['天然三好一废 · 液态',.25,val('liquid'),val('fer')]];
+ let costs=routes.map(r=>r[1]?(r[2]+r[3])/r[1]:Infinity),min=Math.min(...costs);
+ $('rows').innerHTML=routes.map(([n,q,v,k],i)=>'<tr class="'+(costs[i]===min?'best':'')+'"><td>'+n+'</td><td>'+pct(q)+'</td><td>'+(q?(1/q).toFixed(2):'∞')+'</td><td>'+price(q?k/q:Infinity)+'</td><td>'+price(costs[i])+'</td></tr>').join('');
+ $('msg').textContent=(d&&d<=min?'直接购买成本更低或持平。':'模型中最省的是「'+routes[costs.indexOf(min)][0]+'」，平均 '+price(min)+'。')+(d?' 对比成品 '+price(d)+'。':'');
+ $('break').textContent='在两次抽取等权、无残值的前提下，三词底贵过 '+price(s-1)+' 才值得补血石。'+(d?' 三词底走双抽，盈亏平衡底价为 '+price(d*P-1-(1-p)*s)+'，负数说明免费底也不划算。':'');
+ $('quality').textContent='单次抽到'+(pre?'天然 10% 以上幅度':'5% 以上加速')+'约 '+pct(p*(pre?.6:2/3))+'，单次抽到满值约 '+pct(p/(pre?5:3))+'。';
+}
+$('want').onchange=load;$('reset').onclick=()=>{weight.fill(100);load()};
+document.oninput=e=>{if(e.target.dataset.i!==undefined)weight[+e.target.dataset.i]=Math.max(0,+e.target.value||0);calc()};load()
+</script></html>
