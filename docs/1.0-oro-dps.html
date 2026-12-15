@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>欧罗双持与斯瓦林 · 追猎单体 DPS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10191f;color:#e6ecec;font:15px/1.62 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1100px;padding:28px 22px 70px;margin:auto}h1{font-size:clamp(24px,4vw,37px);margin:5px 0;font-weight:650}p{margin:6px 0 15px}h2{font-size:18px;margin:20px 0 6px}small,.note,footer{color:#adc0c6;font-size:13px}header small{color:#88d3c8;letter-spacing:2px}a{color:#8fdbd3}button,input,select{color:inherit;background:#12222b;border:1px solid #3c5360;border-radius:6px;font:inherit;padding:6px 10px}button{cursor:pointer}button:hover,button.active{border-color:#eca965;color:#ffd49c}nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}section,details{background:#192830;border:1px solid #2d444f;padding:16px;border-radius:10px;margin-top:10px}section{border-top:3px solid var(--col)}.cards b{display:block;font-size:clamp(24px,4.3vw,38px);color:var(--col)}.cards strong{color:var(--col)}summary{cursor:pointer;font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(154px,1fr));gap:12px;margin:12px 0}label{color:#c7d7dc;font-size:13px}input,select{width:100%;font-size:15px;margin-top:4px}th,td{padding:8px 7px;text-align:right;border-bottom:1px solid #2c404c}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#adc0c6}td:nth-child(2){color:#93ded5}td:nth-child(3){color:#ffc186}table{width:100%;border-collapse:collapse}footer{margin-top:16px}.switches{display:flex;flex-wrap:wrap;gap:15px}.switches label{display:flex;align-items:center;gap:7px}.switches input{width:18px;height:18px;accent-color:#80c9c2}.sub{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}.sub h2{margin:0}.strap{margin-top:18px;border-bottom:1px solid #34505e;padding-bottom:12px}#sensitivity{color:#efc898;margin-top:12px} @media(max-width:600px){main{padding:17px 12px 45px}body{font-size:14px}section,details{padding:11px}.cards{gap:7px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}td,th{padding:7px 3px;font-size:12px}button{font-size:13px}}
+</style>
+<main><header><small>POE 2　/　1.0　·　追猎者　/　2026.12.15</small><h1>欧罗的贡品 · 单体直击对照</h1>
+<p class="note">均衡之符（Astramentis）涂火焚（Cremation），手套 +2 近战。默认满焰、各自满怒，单个首领，连段不被打断。伤害单位为万。</p></header>
+<div class="sub"><h2>副手预设</h2><button id="reset">重置全部</button></div><nav><button data-key="max">成型暮光长剑</button><button data-key="mid">过渡 +4 剑</button><button data-key="bare">仅 +5 等级</button></nav>
+<div class="switches"><label><input id="banner" type="checkbox" checked>站在战争之旗内，怒火已回满</label><label><input id="med" type="checkbox">梅德伟的殒落能支付生命</label><label><input id="boost" type="checkbox" checked>强化能量球</label></div>
+<div id="cards" class="cards" aria-live="polite"></div>
+<div class="strap"><b id="ratio"></b><div class="note" id="sensitivity"></div></div>
+<table><thead><tr><th>指标</th><th>斯瓦林</th><th>双持</th><th>双持变化</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">循环为放一次剔骨，期间停球，再打足整轮炼狱步伐回满球。未计插旗、走位、缺蓝等时间。旗内是短时状态，旗外作为稳定对照。起手额外时间填 0 时，剔骨爆发为理想连斩上限。</p>
+<details open><summary>稀有副手 · 暮光长剑（Twilight Longsword）</summary><div id="off" class="grid"></div><small>物理和火焰均填武器面板上下限的平均值。副手的攻击元素增伤与额外火伤按全局词缀计算，面板点伤只供对应手出击。</small></details>
+<details open><summary>两版共用 · 装备和目标</summary><div id="common" class="grid"></div></details>
+<details><summary>计算规则与局限</summary>
+<p>原 124 点双持树，两版同一套攻击天赋。剑、双手及攻击合计 84% 提高，火伤另有 80%。旅人的智慧（Traveller’s Wisdom）分 10 点伤害。4 颗红宝石各 8% 火穿，其他每颗 10% 剑伤，每颗 +2 最大怒火。头部灵核 +4。均衡之符仅补属性，不加技能等级。斯瓦林（Svalinn）不计格挡施法伤害。平均点伤取手套和戒指等全局来源的总和。额外攻击增伤不含默认树与珠宝。</p>
+<p>狂战（Berserk）20 级 20 品，怒火效果值 E 取实际怒火 × 1.69 向下取整。攻击额外乘 1 + E / 100，邪眼之冠（Crown of Eyes）传递 2E% 法伤提高，狱炎再给 E% 火伤提高。暴击 5%、暴击伤害 230%。战争之旗（War Banner）按 25% 更多攻击伤害、25% 增加攻速及插旗后 +15 怒上限。双持伤害按两手均值、速度取调和平均，副手物理部分按均值和目标护甲估算。没有计算点燃、击杀追加、其他技能或首领转阶段。</p>
+<p>共用近战 II（Close Combat II）、元素军械 II（Elemental Armament II）、元素集中（Elemental Focus）、火焰协调（Fire Attunement）。满焰 36%、火山皮肤 8%、火焰协调 25% 额外火伤加算，火焚另给元素部分 6%。实际火抗最低穿至 0。固定天赋提供 10% 速度，额外攻速栏只填其他来源。</p>
+<p>炼狱步伐（Infernal Step）0 品，11 击，满焰 45% 更多伤害，时间按 (1 + 10 / 2.13) / (0.49 × 攻速)。第五辅助为快速攻击 II（Rapid Attacks II），勾选后替换为梅德伟的殒落（Medved’s Felling），按每 5 怒给 5% 攻速，1 血支付待验。</p>
+<p>剔骨（Eviscerate）普通 20 品，每球 4 击。强化能量球（Heightened Charges）按整轮 25% 概率翻倍。第 i 击乘 1 + 0.05 × (i−1)。连斩速度按 1.4 × 5.8 × 攻速，起手、收招和翻倍粒度未经客户端逐帧验证。伤害和耗时各取期望再相除。取消强化能量球时留空该插槽。若改填 4 球以上，需自行补足上限。</p>
+</details>
+<footer>来源　<a href="https://poe2db.tw/us/Oros_Sacrifice">欧罗</a>　<a href="https://poe2db.tw/us/Infernal_Step">炼狱步伐</a>　<a href="https://poe2db.tw/us/Eviscerate">剔骨</a>　<a href="https://poe2db.tw/us/Heightened_Charges">强化能量球</a>　<a href="https://poe2db.tw/us/Two_Hand_Swords#ModifiersCalc">剑词缀</a>　<a href="https://github.com/myosotis0v0/poe2-knowledge-base/blob/main/docs/1.0-hit-builds.md">天赋和假设</a></footer></main>
+<script>
+const I=[0,.60,.66,.73,.80,.87,.94,1.02,1.09,1.16,1.23,1.31,1.40,1.49,1.60,1.71,1.83,1.97,2.11,2.27,2.45,2.64,2.84,3.06,3.30,3.55,3.83,4.13,4.44,4.79,5.16];
+const E=[0,0,0,0,0,0,0,0,0,0,0,1.42,1.52,1.62,1.73,1.85,1.99,2.13,2.29,2.46,2.65,2.86,3.08,3.32,3.57,3.85,4.15,4.47,4.81,5.19,5.59];
+const base={oro:325,as:1.50,ol:20,el:20,flat:60,extra:0,inc:0,speed:0,pen:50,res:50,arm:20000,hit:100,near:30,charges:3,cd:1,slow:0,med:0,gems:1,boost:1,plus:5,fire:167,phys:89.5,offas:1.60,rage:18,wed:130,gain:30};
+function calc(p,dual,banner){
+ const r=74+(banner?15:0)+(dual?p.rage+2*p.gems:0);
+ const e=Math.floor(169*r/100), bonus=dual?p.plus:0;
+ const speed=1+(10+p.speed+(banner?25:0))/100;
+ const aps=dual?2/(1/p.as+1/p.offas):p.as;
+ const med=p.med?Math.floor(r/5)*.05:0;
+ const ti=(1+10/2.13)/(.49*aps*(speed+(p.med?med:.20)));
+ const te=1/(1.4*aps*speed*5.8);
+ const g=(36+8+25+p.extra+(dual?p.gain:0))/100;
+ const inc=84+50+50+p.inc+(dual?10*p.gems:0)+2*e;
+ const fireInc=(100+inc+80+e+(dual?p.wed:0))/100;
+ const common=(1+e/100)*(banner?1.25:1)*(1+p.near/100);
+ const fireScale=fireInc*1.25**2*(1-Math.max(0,p.res-p.pen)/100);
+ const mh=(p.oro+p.flat)*(1.06+g);
+ const oh=(p.fire+p.flat)*(1.06+g)+p.phys*g;
+ const fire=(dual?(mh+oh)/2:mh)*fireScale;
+ const phys=(dual?p.phys:0)*(1+inc/100);
+ function avg(m){
+  const d=common*m;
+  const hit=(c)=>{const a=phys*d*c; return fire*d*c+(a>0?.5*a*(1-Math.min(.9,p.arm/(p.arm+10*a))):0)};
+  return (.95*hit(1)+.05*hit(2.3))*p.hit/100;
+ }
+ const idmg=11*avg(I[p.ol+2+bonus]*1.45);
+ function seq(n){
+  let damage=0;
+  for(let j=0;j<n;j++)damage+=avg(E[p.el+2+bonus]*(1+.05*j));
+  return [damage,te*n+p.slow];
+ }
+ const n=4*p.charges;const [normal,t0]=seq(n),[double,t1]=seq(2*n);
+ const prob=p.boost?.25:0;
+ const dmg=normal*(1-prob)+double*prob, time=t0*(1-prob)+t1*prob;
+ const wait=p.charges*p.cd;
+ const k=Math.ceil(wait/ti-1e-9);
+ return {r,e,il:p.ol+2+bonus,el:p.el+2+bonus,ti,idmg,is:idmg/ti,normal,t0,double,t1,dmg,time,burst:dmg/time,idle:dmg/(time+wait),mix:(dmg+k*idmg)/(time+k*ti),k,te};
+}
+const el=id=>document.getElementById(id);
+const fields={off:[['plus','所有近战等级 +',0,5],['rage','怒火上限 +',0,18],['gems','额外剑孔（0 或 1）',0,1],['offas','副手每秒攻击',.5,3,.01],['fire','副手平均火伤',0,500,.5],['phys','副手平均物伤',0,1000,.5],['wed','攻击元素伤害提高 %',0,200],['gain','额外火伤 %',0,60]],common:[['ol','欧罗技能原生等级',13,20],['el','剔骨原生等级',11,21],['oro','欧罗平均火伤',100,500,.5],['as','欧罗每秒攻击',.5,3,.01],['flat','装备合计平均火点伤',0,600,.5],['speed','额外攻速提高 %',0,300],['inc','额外攻击伤害提高 %',0,600],['extra','额外获得火伤 %',0,150],['near','近战辅助实际更多 %',0,30],['res','目标火抗 %',-100,100],['pen','总火穿 %',0,150],['arm','目标护甲',0,300000,500],['hit','命中率 %',1,100],['charges','每轮绿球数',1,8],['cd','每球间隔（秒）',.1,5,.1],['slow','剔骨额外耗时（秒）',0,2,.05]]};
+for(const [id,group]of Object.entries(fields))for(const [k,n,l,h,s=1] of group)el(id).insertAdjacentHTML('beforeend','<label>'+n+'<input type="number" id="'+k+'" min="'+l+'" max="'+h+'" step="'+s+'" value="'+base[k]+'"></label>');
+const preset={max:{},mid:{gain:0,wed:0,rage:12,plus:4,fire:130,offas:1.25},bare:{gain:0,wed:0,rage:0,plus:5,fire:0,offas:1.25}};
+const w=n=>(n/10000).toFixed(1),chg=(a,b)=>((b>=a)?'+':'')+((b/a-1)*100).toFixed(1)+'%';
+function update(){
+ let p={...base};
+ for(const [k,n,l,h,s=1]of Object.values(fields).flat()){let t=el(k),a=Math.min(h,Math.max(l,t.valueAsNumber||0));p[k]=s===1?Math.round(a):a}
+ p.boost=el('boost').checked;p.med=el('med').checked;
+ let pair=[false,true].map(d=>calc(p,d,el('banner').checked));let [a,b]=pair;
+ document.querySelectorAll('button[data-key]').forEach(x=>x.classList.toggle('active',fields.off.every(([k])=>p[k]===({...base,...preset[x.dataset.key]})[k])));
+ el('cards').innerHTML=pair.map((x,i)=>'<section style="--col:'+(i?'#ffc186':'#93ded5')+'"><strong>'+(i?'双持双手剑':'欧罗 ＋ 斯瓦林')+'</strong><b>'+w(x.mix)+' 万</b><small>交替循环 DPS<br>'+x.r+' 怒 · 等级 '+x.il+' / '+x.el+'<br>剔骨一次 ＋ 步伐 '+x.k+' 轮</small></section>').join('');
+ el('ratio').textContent='双持循环相对持盾 '+chg(a.mix,b.mix);
+ el('sensitivity').textContent='若剔骨每次多花 0.30 秒起手或收招，两版循环分别为 '+pair.map(x=>w(x.mix*(x.time+x.k*x.ti)/(x.time+x.k*x.ti+.30))).join(' / ')+' 万 DPS。';
+ const seconds=n=>n.toFixed(2)+' 秒';
+ el('rows').innerHTML=[['炼狱步伐 DPS','is'],['步伐 11 击总伤','idmg'],['步伐用时','ti',seconds],['剔骨连斩 DPS','burst'],['剔骨普通 '+4*p.charges+' 击总伤','normal'],...(p.boost?[['剔骨翻倍 '+8*p.charges+' 击总伤','double']]:[]),['剔骨单轮期望','dmg'],['剔骨平均用时','time',seconds],['剔骨含空等回球¹','idle'],['交替循环 DPS','mix']].map(([title,k,f=w])=>'<tr><td>'+title+'</td><td>'+f(a[k])+'</td><td>'+f(b[k])+'</td><td>'+chg(a[k],b[k])+'</td></tr>').join('');
+}
+el('rows').closest('table').insertAdjacentHTML('afterend','<small>¹ 假定外部一直维持满焰、怒火和开关所示的增益，仅衡量补球损失。实战需用步伐续焰。</small>');
+for(const btn of document.querySelectorAll('button[data-key]'))btn.onclick=()=>{const v={...base,...preset[btn.dataset.key]};for(const [k] of fields.off)el(k).value=v[k];update()};
+el('reset').onclick=()=>{for(const x of document.querySelectorAll('input')){if(x.type==='checkbox')x.checked=x.defaultChecked;else x.value=x.defaultValue}update()};
+document.addEventListener('input',update);
+document.addEventListener('change',e=>{if(e.target.type==='number'){let t=e.target;t.value=Math.max(+t.min,Math.min(+t.max,t.valueAsNumber||0));if(t.step==='1')t.value=Math.round(+t.value);update()}});
+update();
+</script></html>
