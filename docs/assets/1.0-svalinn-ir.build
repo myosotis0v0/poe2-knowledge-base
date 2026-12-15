@@ -1,0 +1,596 @@
+{
+  "ascendancy": "Ranger3",
+  "inventory_slots": [
+    {
+      "inventory_id": "Weapon1",
+      "additional_text": "欧罗的贡品（Oro’s Sacrifice） · 珠宝孔放红宝石（Ruby） · +2 最大怒火 · +1% 火抗上限"
+    },
+    {
+      "inventory_id": "Offhand1",
+      "additional_text": "斯瓦林（Svalinn） · 优先低格挡承伤。公牛雕像（Ox Idol）×1，盾面板 29%。"
+    },
+    {
+      "inventory_id": "Helm1",
+      "additional_text": "邪眼之冠（Crown of Eyes） · 提扎墨脱的狂暴灵核（Tzamoto’s Soul Core of Ferocity）。"
+    },
+    {
+      "inventory_id": "BodyArmour1",
+      "additional_text": "不败亡者华服（Morior Invictus） · 全局防御、全抗。根基符文 ×1，克林斯昂的守护符文 ×1，高级钢铁符文 ×2。"
+    },
+    {
+      "inventory_id": "Boots1",
+      "additional_text": "能盾、移速与缺少的抗性。法瑞尔的追逐符文（Farrul’s Rune of the Chase）。"
+    },
+    {
+      "inventory_id": "Gloves1",
+      "additional_text": "能盾、近战技能等级 +2。托钵塔特的抑制灵核（Topotante’s Soul Core of Dampening）。"
+    },
+    {
+      "inventory_id": "Amulet1",
+      "additional_text": "均衡之符（Astramentis） · 涂棱彩卫士（Prism Guard）。"
+    },
+    {
+      "inventory_id": "Belt1",
+      "additional_text": "薛朗的背包（Shavronne’s Satchel） · 血瓶也回复能盾。"
+    },
+    {
+      "inventory_id": "Ring1",
+      "additional_text": "补足火冰电抗性，按旗外面板检查。"
+    },
+    {
+      "inventory_id": "Ring2",
+      "additional_text": "补抗性与属性。留一条固定生命再生维持狂战。"
+    }
+  ],
+  "name": "追猎 · 欧罗与斯瓦林 | 霸体 CI 124",
+  "passives": [
+    {
+      "id": "AscendancyRanger3Small8",
+      "additional_text": "升华 1 / 8 · 天赋点（Passive Points）"
+    },
+    {
+      "id": "AscendancyRanger3Notable8_Choice_",
+      "additional_text": "升华 2 / 8 · 战士之道（Path of the Warrior）。在探路者选项中选择战士起点。"
+    },
+    {
+      "id": "AscendancyRanger3Small9",
+      "additional_text": "升华 3 / 8 · 天赋点（Passive Points）"
+    },
+    {
+      "id": "AscendancyRanger3Notable9",
+      "additional_text": "升华 4 / 8 · 旅人的智慧（Traveller's Wisdom）"
+    },
+    {
+      "id": "AscendancyRanger3Small6",
+      "additional_text": "升华 5 / 8 · 生命药剂充能（Life Flask Charges）"
+    },
+    {
+      "id": "AscendancyRanger3Notable6",
+      "additional_text": "升华 6 / 8 · 耐久药剂（Enduring Elixirs）"
+    },
+    {
+      "id": "AscendancyRanger3Small4",
+      "additional_text": "升华 7 / 8 · 技能速度（Skill Speed）"
+    },
+    {
+      "id": "AscendancyRanger3Notable2",
+      "additional_text": "升华 8 / 8 · 无尽追踪（Relentless Pursuit）"
+    },
+    {
+      "id": "armour6",
+      "additional_text": "001 / 124 · Armour"
+    },
+    {
+      "id": "strength26",
+      "additional_text": "002 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength25",
+      "additional_text": "003 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength24_",
+      "additional_text": "004 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength27",
+      "additional_text": "005 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength86",
+      "additional_text": "006 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes64",
+      "additional_text": "007 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength40_",
+      "additional_text": "008 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength50",
+      "additional_text": "009 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength79",
+      "additional_text": "010 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength76",
+      "additional_text": "011 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes18",
+      "additional_text": "012 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes17_",
+      "additional_text": "013 / 124 · 力量（Strength） +5，属性不足时先满足装备。"
+    },
+    {
+      "id": "rage3",
+      "additional_text": "014 / 124 · Maximum Rage"
+    },
+    {
+      "id": "rage2",
+      "additional_text": "015 / 124 · Maximum Rage"
+    },
+    {
+      "id": "rage1",
+      "additional_text": "016 / 124 · Maximum Rage"
+    },
+    {
+      "id": "rage6",
+      "additional_text": "017 / 124 · 战斗狂热（Battle Trance）"
+    },
+    {
+      "id": "fire56",
+      "additional_text": "018 / 124 · Fire Damage and Attack Damage"
+    },
+    {
+      "id": "fire55",
+      "additional_text": "019 / 124 · Fire Damage and Attack Damage"
+    },
+    {
+      "id": "fire57",
+      "additional_text": "020 / 124 · Blazing Arms"
+    },
+    {
+      "id": "rage42",
+      "additional_text": "021 / 124 · Rage on Ignite"
+    },
+    {
+      "id": "fire58",
+      "additional_text": "022 / 124 · 伊克罗特之狱炎（Ichlotl's Inferno）"
+    },
+    {
+      "id": "jewel_slot1993_",
+      "additional_text": "023 / 124 · 红宝石（Ruby） · 格挡率提高 4–6% · +1% 火抗上限"
+    },
+    {
+      "id": "strength23",
+      "additional_text": "024 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength22",
+      "additional_text": "025 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength21",
+      "additional_text": "026 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength15",
+      "additional_text": "027 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes32",
+      "additional_text": "028 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "rage11",
+      "additional_text": "029 / 124 · Later Rage Loss Start"
+    },
+    {
+      "id": "rage12",
+      "additional_text": "030 / 124 · Later Rage Loss Start"
+    },
+    {
+      "id": "rage13",
+      "additional_text": "031 / 124 · Later Rage Loss Start"
+    },
+    {
+      "id": "rage14_",
+      "additional_text": "032 / 124 · 严苛（Unforgiving）"
+    },
+    {
+      "id": "strength19",
+      "additional_text": "033 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength58",
+      "additional_text": "034 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength57",
+      "additional_text": "035 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength11",
+      "additional_text": "036 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength2",
+      "additional_text": "037 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength45_",
+      "additional_text": "038 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength54",
+      "additional_text": "039 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes16",
+      "additional_text": "040 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes15",
+      "additional_text": "041 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes84",
+      "additional_text": "042 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength48",
+      "additional_text": "043 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength47",
+      "additional_text": "044 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength46",
+      "additional_text": "045 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes4",
+      "additional_text": "046 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence8",
+      "additional_text": "047 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence72",
+      "additional_text": "048 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "rage36",
+      "additional_text": "049 / 124 · Rage when Hit"
+    },
+    {
+      "id": "rage34",
+      "additional_text": "050 / 124 · Rage when Hit"
+    },
+    {
+      "id": "rage35",
+      "additional_text": "051 / 124 · Rage when Hit"
+    },
+    {
+      "id": "rage40",
+      "additional_text": "052 / 124 · 神秘盛怒（Mystical Rage）"
+    },
+    {
+      "id": "jewel_slot2000",
+      "additional_text": "053 / 124 · 红宝石（Ruby） · 格挡率提高 4–6% · +1% 火抗上限"
+    },
+    {
+      "id": "glory24_",
+      "additional_text": "054 / 124 · Rage on Melee Hit"
+    },
+    {
+      "id": "glory23",
+      "additional_text": "055 / 124 · Rage on Melee Hit"
+    },
+    {
+      "id": "glory22",
+      "additional_text": "056 / 124 · Rage on Melee Hit"
+    },
+    {
+      "id": "glory27_",
+      "additional_text": "057 / 124 · 渴望屠杀（Craving Slaughter）"
+    },
+    {
+      "id": "energy_shield_and_armour8",
+      "additional_text": "058 / 124 · Armour and Energy Shield"
+    },
+    {
+      "id": "energy_shield_and_armour6_",
+      "additional_text": "059 / 124 · Armour and Energy Shield"
+    },
+    {
+      "id": "energy_shield_and_armour7",
+      "additional_text": "060 / 124 · Armour and Energy Shield"
+    },
+    {
+      "id": "energy_shield_and_armour11",
+      "additional_text": "061 / 124 · 远古神盾（Ancient Aegis）"
+    },
+    {
+      "id": "jewel_slot1969",
+      "additional_text": "062 / 124 · 红宝石（Ruby） · +2 最大怒火 · 近战击中 +1 怒火"
+    },
+    {
+      "id": "attributes3",
+      "additional_text": "063 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence71",
+      "additional_text": "064 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence41__",
+      "additional_text": "065 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes83",
+      "additional_text": "066 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence51",
+      "additional_text": "067 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence52",
+      "additional_text": "068 / 124 · 防御（Defences） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence53_",
+      "additional_text": "069 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence54",
+      "additional_text": "070 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence45",
+      "additional_text": "071 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence58",
+      "additional_text": "072 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence59",
+      "additional_text": "073 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence60",
+      "additional_text": "074 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence103",
+      "additional_text": "075 / 124 · 智慧（Intelligence）"
+    },
+    {
+      "id": "energy_shield44",
+      "additional_text": "076 / 124 · Energy Shield"
+    },
+    {
+      "id": "energy_shield33_",
+      "additional_text": "077 / 124 · 坚忍屏障（Patient Barrier）"
+    },
+    {
+      "id": "energy_shield9",
+      "additional_text": "078 / 124 · Energy Shield"
+    },
+    {
+      "id": "energy_shield22",
+      "additional_text": "079 / 124 · Energy Shield"
+    },
+    {
+      "id": "energy_shield36",
+      "additional_text": "080 / 124 · 强化屏障（Enhanced Barrier）"
+    },
+    {
+      "id": "attributes1",
+      "additional_text": "081 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes86",
+      "additional_text": "082 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "intelligence69",
+      "additional_text": "083 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "passive_keystone_chaos_inoculation",
+      "additional_text": "084 / 124 · 异灵之体（Chaos Inoculation）。备齐能盾、固定生命再生和回盾手段再点。"
+    },
+    {
+      "id": "attributes85",
+      "additional_text": "085 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength71",
+      "additional_text": "086 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes6",
+      "additional_text": "087 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength70",
+      "additional_text": "088 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "passive_keystone_giants_blood",
+      "additional_text": "089 / 124 · 巨人之血（Giant's Blood）。欧罗需 186 力、132 敏。"
+    },
+    {
+      "id": "attributes48",
+      "additional_text": "090 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "passive_keystone_unwavering_stance_",
+      "additional_text": "091 / 124 · 烈士意志（Unwavering Stance）"
+    },
+    {
+      "id": "shield6",
+      "additional_text": "092 / 124 · Shield Block"
+    },
+    {
+      "id": "shield10",
+      "additional_text": "093 / 124 · 宽广屏障（Wide Barrier）"
+    },
+    {
+      "id": "strength85",
+      "additional_text": "094 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength84",
+      "additional_text": "095 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "attributes7",
+      "additional_text": "096 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "strength83",
+      "additional_text": "097 / 124 · 伤害（Damage） +5%，属性不足时先满足装备。"
+    },
+    {
+      "id": "passive_keystone_iron_reflexes_",
+      "additional_text": "098 / 124 · 霸体（Iron Reflexes）"
+    },
+    {
+      "id": "energy_shield_and_armour12",
+      "additional_text": "099 / 124 · 强固神盾（Fortified Aegis）"
+    },
+    {
+      "id": "shaman1",
+      "additional_text": "100 / 124 · Shaman"
+    },
+    {
+      "id": "shaman4",
+      "additional_text": "101 / 124 · Cold Resistance"
+    },
+    {
+      "id": "shaman5",
+      "additional_text": "102 / 124 · Cold Resistance"
+    },
+    {
+      "id": "shaman12",
+      "additional_text": "103 / 124 · 适应皮肤（Adaptive Skin）"
+    },
+    {
+      "id": "energy_shield_and_armour47",
+      "additional_text": "104 / 124 · 护甲与能盾（Armour and Energy Shield）"
+    },
+    {
+      "id": "jewel_slot2015",
+      "additional_text": "105 / 124 · 红宝石（Ruby） · +2 最大怒火 · 近战击中 +1 怒火"
+    },
+    {
+      "id": "fire13",
+      "additional_text": "106 / 124 · Fire Damage"
+    },
+    {
+      "id": "fire8",
+      "additional_text": "107 / 124 · Fire Damage"
+    },
+    {
+      "id": "fire11_",
+      "additional_text": "108 / 124 · Fire Damage"
+    },
+    {
+      "id": "fire12",
+      "additional_text": "109 / 124 · Fire Damage"
+    },
+    {
+      "id": "fire37",
+      "additional_text": "110 / 124 · 火山皮肤（Volcanic Skin）"
+    },
+    {
+      "id": "jewel_slot1978",
+      "additional_text": "111 / 124 · 红宝石（Ruby） · +2 最大怒火 · +1% 火抗上限"
+    },
+    {
+      "id": "banners3",
+      "additional_text": "112 / 124 · Banner Glory Gained"
+    },
+    {
+      "id": "banners16",
+      "additional_text": "113 / 124 · Banner Area"
+    },
+    {
+      "id": "banners10",
+      "additional_text": "114 / 124 · 激昂之首（Inspiring Leader）"
+    },
+    {
+      "id": "jewel_slot1984",
+      "additional_text": "115 / 124 · 红宝石（Ruby） · +2 最大怒火 · +1% 火抗上限"
+    },
+    {
+      "id": "sword1",
+      "additional_text": "116 / 124 · Sword Damage"
+    },
+    {
+      "id": "sword7_",
+      "additional_text": "117 / 124 · Sword Speed"
+    },
+    {
+      "id": "sword8",
+      "additional_text": "118 / 124 · Sword Speed"
+    },
+    {
+      "id": "sword11_",
+      "additional_text": "119 / 124 · 剑伤与攻速（Sword Damage）"
+    },
+    {
+      "id": "jewel_slot1974",
+      "additional_text": "120 / 124 · 红宝石（Ruby） · +2 最大怒火 · +1% 火抗上限"
+    },
+    {
+      "id": "duelist105",
+      "additional_text": "121 / 124 · Two Handed Damage"
+    },
+    {
+      "id": "duelist76",
+      "additional_text": "122 / 124 · Two Handed Damage"
+    },
+    {
+      "id": "duelist52",
+      "additional_text": "123 / 124 · 宏伟巨剑（Greatsword）"
+    },
+    {
+      "id": "jewel_slot1995",
+      "additional_text": "124 / 124 · 红宝石（Ruby） · +2 最大怒火 · +1% 火抗上限"
+    }
+  ],
+  "skills": [
+    {
+      "additional_text": "剔骨（Eviscerate） · 消耗狂怒球。",
+      "id": "Metadata/Items/Gems/SkillGemEviscerate"
+    },
+    {
+      "additional_text": "狂战（Berserk） · 保留 30 精魂。",
+      "id": "Metadata/Items/Gem/SkillGemBerserk"
+    },
+    {
+      "additional_text": "战争之旗（War Banner） · 插旗触发渴望屠杀。",
+      "id": "Metadata/Items/Gem/SkillGemWarBanner"
+    },
+    {
+      "additional_text": "岩浆屏障（Magma Barrier） · 普通 20 品质，常驻提高 30% 格挡率。",
+      "id": "Metadata/Items/Gem/SkillGemMagmaBarrier"
+    }
+  ],
+  "author": "Astra",
+  "description": "战士之道起步，旅人的智慧按装备补属性。全树 124 点，双武器组共用。盾插公牛雕像，岩浆屏障普通 20 品质，前两颗红宝石各取 ≥4% 格挡。"
+}
